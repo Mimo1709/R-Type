@@ -1,66 +1,70 @@
 # 🚀 R-Type
 
-![Lancement du jeu : le générique s'écrit, puis le menu apparaît](docs/images/intro.gif)
+🇬🇧 English · [🇫🇷 Version française](README.fr.md)
 
-**Un shoot'em up multijoueur en ligne, et le moteur de jeu qui le fait tourner, écrits en C++20.**
+![Game launch: the credits appear, then the menu](docs/images/intro.gif)
 
-Jusqu'à quatre joueurs rejoignent une partie et traversent ensemble trois niveaux, avec leurs vagues d'ennemis et leurs boss. Le jeu s'inspire du classique d'arcade R-Type. Tout ce qu'il y a dessous est à nous : le moteur, le protocole réseau et le serveur.
+**An online multiplayer shoot'em up, and the game engine that powers it, written in C++20.**
 
-![Quatre joueurs contre le boss final](docs/images/boss_final_4_joueurs.gif)
+Up to four players join a game and fight through three levels together, with waves of enemies and bosses. The game is inspired by the arcade classic R-Type. Everything underneath is ours: the engine, the network protocol and the server.
 
-## Ce qui rend le projet intéressant
+![Four players against the final boss](docs/images/boss_final_4_joueurs.gif)
 
-- **Un vrai moteur réutilisable.** Un jeu se décrit avec des fichiers JSON et des scripts Python, sans toucher au C++. La preuve : le même moteur fait tourner un deuxième jeu, *Skyhop*, qui se joue en solo.
-- **Un réseau pensé pour les mauvaises connexions.** Le serveur décide de tout, 60 fois par seconde. Le protocole binaire sur UDP a été mesuré avec du retard, des pertes et des paquets dans le désordre.
-- **Un jeu complet.** Salons publics ou protégés par un code, chat, mode coopératif, mode versus, bonus, tirs chargés et difficulté adaptée au nombre de joueurs.
-- **Accessible.** Touches modifiables, taille du texte réglable, manette, et tir continu sans marteler le clavier.
+## What makes it interesting
 
-## En images
+- **A truly reusable engine.** A game is described with JSON files and Python scripts, without touching the C++. The proof: the same engine runs a second, single-player game called *Skyhop*.
+- **Networking built for bad connections.** The server decides everything, 60 times per second. The binary protocol over UDP was measured with latency, packet loss and out-of-order packets.
+- **A complete game.** Public or code-protected lobbies, chat, co-op and versus modes, power-ups, charged shots, and difficulty that adapts to the number of players.
+- **Accessible.** Remappable keys, adjustable text size, gamepad support, and continuous fire without hammering the keyboard.
+
+## Screenshots
 
 | | |
 |---|---|
-| ![Boss du niveau 1](docs/images/boss_dobkeratops_4_joueurs.png) | ![Grille de lasers du boss final](docs/images/boss_final_lasers.png) |
-| ![Vaisseau ennemi du niveau 3](docs/images/niveau3_vaisseau.png) | ![Salon à quatre joueurs](docs/images/salon_4_joueurs.png) |
+| ![Level 1 boss](docs/images/boss_dobkeratops_4_joueurs.png) | ![The final boss's laser grid](docs/images/boss_final_lasers.png) |
+| ![Enemy ship in level 3](docs/images/niveau3_vaisseau.png) | ![Lobby with four players](docs/images/salon_4_joueurs.png) |
 
-## Jouer
+## Play
 
-Il faut CMake 3.21+, un compilateur C++20 et, sous Linux, les paquets listés dans le [guide d'installation](docs/getting-started/installation.md). Les autres dépendances s'installent toutes seules, ce qui rend la première compilation un peu longue.
+You need CMake 3.21+, a C++20 compiler and, on Linux, the packages listed in the [installation guide](docs/getting-started/installation.md). The other dependencies install themselves, so the first build takes a while.
 
 ```sh
+git clone https://github.com/Mimo1709/R-Type.git
+cd R-Type
 git clone https://github.com/microsoft/vcpkg.git .vcpkg
 ./.vcpkg/bootstrap-vcpkg.sh -disableMetrics
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel "$(nproc)"
 
 cd build/bin
-./r-type_server -p 4242                  # dans un premier terminal
-./r-type_client -h 127.0.0.1 -p 4242     # dans un second, un par joueur
-./skyhop                                 # l'autre jeu, sans serveur
+./r-type_server -p 4242                  # in a first terminal
+./r-type_client -h 127.0.0.1 -p 4242     # in a second one, one per player
+./skyhop                                 # the other game, no server needed
 ```
 
-Sous Windows, suivez le [guide de compilation](docs/getting-started/building.md).
+On Windows, follow the [build guide](docs/getting-started/building.md).
 
-| Action | Clavier | Manette |
+| Action | Keyboard | Gamepad |
 |---|---|---|
-| Se déplacer | Flèches | Stick gauche |
-| Tirer (maintenir pour charger) | Espace | A |
-| Lancer ou rappeler la Force | Maj gauche | B |
-| Pause | Échap | Select |
+| Move | Arrow keys | Left stick |
+| Shoot (hold to charge) | Space | A |
+| Launch or recall the Force | Left Shift | B |
+| Pause | Escape | Select |
 
-## Sous le capot
+## Under the hood
 
-| Partie | Technologies |
+| Part | Technologies |
 |---|---|
-| Moteur | C++20, architecture ECS (entités, composants, systèmes) |
-| Réseau | UDP avec Asio, protocole binaire maison |
-| Affichage et son | SFML 3 |
-| Contenu des jeux | JSON et Python (pybind11) |
-| Compilation | CMake, vcpkg, GitHub Actions |
+| Engine | C++20, ECS architecture (entities, components, systems) |
+| Networking | UDP with Asio, custom binary protocol |
+| Graphics and sound | SFML 3 |
+| Game content | JSON and Python (pybind11) |
+| Build | CMake, vcpkg, GitHub Actions |
 
-Pour aller plus loin (en anglais) : [architecture](docs/architecture/overview.md) · [protocole réseau](docs/reference/protocol.md) · [mesures réseau](docs/measurements/index.md) · [créer son propre jeu](docs/guides/content/create-a-game.md) · [référence technique complète](docs/TECHNICAL.md)
+Going further: [architecture](docs/architecture/overview.md) · [network protocol](docs/reference/protocol.md) · [network measurements](docs/measurements/index.md) · [make your own game](docs/guides/content/create-a-game.md) · [full technical reference](docs/TECHNICAL.md)
 
-## Contexte
+## Context
 
-Projet réalisé en équipe de 4 pendant mes études à EPITECH. Mes coéquipiers ont préféré ne pas être cités.
+Built by a team of 4 during my studies at EPITECH. My teammates preferred not to be named.
 
-Les graphismes et sons de Skyhop viennent de [Kenney](https://kenney.nl) (CC0). R-Type est une marque d'Irem : ce projet est un hommage non commercial, sans lien avec l'éditeur.
+Skyhop's graphics and sounds come from [Kenney](https://kenney.nl) (CC0). R-Type is a trademark of Irem: this project is a non-commercial tribute, not affiliated with the publisher.
